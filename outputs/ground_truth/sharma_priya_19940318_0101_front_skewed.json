@@ -1,0 +1,11 @@
+{
+    "document_type": "pan",
+    "variant": "skewed",
+    "pan_number": "ABCPS1234D",
+    "name": "Priya Sharma",
+    "father_name": "Rajesh Sharma",
+    "date_of_birth": "1994-03-18",
+    "gender": "FEMALE",
+    "source_file": "sharma_priya_19940318_0101_front_skewed.png",
+    "is_demo": true
+}

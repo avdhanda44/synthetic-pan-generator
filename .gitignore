@@ -1,0 +1,9 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+outputs/*
+!outputs/pan/
+!outputs/pan/.gitkeep
+!outputs/ground_truth/
+!outputs/ground_truth/.gitkeep
