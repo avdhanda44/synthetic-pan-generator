@@ -1,61 +1,61 @@
-# PAN-card-generator-using-python
+# PAN Demo Generator
 
-Generate demo PAN-card-style images for OCR and extraction testing.
+Generates PAN images, scanned PDFs, selectable-text digital PDFs, and matching ground-truth JSON.
 
-The generator creates one clean PDF plus multiple image variants:
-
-```text
-clean
-rotated
-blurred
-cropped
-skewed
-compressed
-mobile_photo
-```
-
-Each image has a matching JSON label in:
-
-```text
-outputs/ground_truth/
-```
-
-Run one sample:
+## Setup
 
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
-python pan_demo_generator.py --sample
+uv --cache-dir .uv-cache pip install --python .venv/bin/python -r requirements.txt
 ```
 
-Run a batch:
+## Generate
 
 ```bash
-python pan_demo_generator.py --sample-batch
+uv --cache-dir .uv-cache run python pan_demo_generator.py --sample --pdf-type both
+uv --cache-dir .uv-cache run python pan_demo_generator.py --sample-batch --pdf-type both
 ```
 
-Run with your own values:
+`--pdf-type` supports `scanned`, `digital`, or `both` and defaults to `both`.
+
+## Outputs
+
+```text
+outputs/
+├── pan/
+│   ├── image/
+│   └── pdf/
+│       ├── scanned/
+│       └── digital/
+└── ground_truth/
+    ├── image/
+    └── pdf/
+        ├── scanned/
+        └── digital/
+```
+
+Scanned PDFs contain 12 visual-quality variants. Digital PDFs contain six one-page selectable-text variants:
+
+```text
+clean_digital
+rotated_page
+skewed_text
+cropped_page
+partial_content
+low_contrast_text
+```
+
+Every PDF has matching JSON with `pdf_type`, `variant`, and page mapping. Cropped and partial-content JSON identifies fields intentionally unavailable for evaluation.
+
+## Clear Outputs
 
 ```bash
-python pan_demo_generator.py \
-  --record-id 101 \
-  --fullname "Priya Sharma" \
-  --fathername "Rajesh Sharma" \
-  --dob 1994-03-18 \
-  --gender female \
-  --pan-number ABCPS1234D
+uv --cache-dir .uv-cache run python pan_demo_generator.py --clear-output
 ```
 
-Outputs are saved to:
+Clear and regenerate:
 
-```text
-outputs/pan/
-outputs/ground_truth/
+```bash
+uv --cache-dir .uv-cache run python pan_demo_generator.py --clear-output --sample-batch --pdf-type both
 ```
-
-Reusable image assets are kept locally in:
-
-```text
-assets/
-```
-
-All generated cards are synthetic demo documents and include demo markings.
